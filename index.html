@@ -12,6 +12,8 @@
       --beige-claro: #faf2e4;
       --texto: #1e2920;
       --borde: rgba(61, 90, 64, 0.2);
+      --aviso-bg: #fff4df;
+      --aviso-borde: #d39b38;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +36,7 @@
     }
 
     .header-inner {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -47,7 +49,7 @@
     .brand p { font-size: 0.85rem; opacity: 0.9; }
 
     .controls {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 18px auto 0;
       padding: 0 16px;
       display: flex;
@@ -82,16 +84,16 @@
       border-radius: 8px;
       border: 1px solid var(--borde);
       background: #fff;
-      min-width: 220px;
+      min-width: 230px;
       font-size: 0.9rem;
     }
 
     main {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 18px auto 48px;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 16px;
     }
 
@@ -107,10 +109,12 @@
 
     .thumb {
       background: var(--beige);
-      height: 170px;
+      height: 165px;
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      padding: 12px;
       color: var(--verde-oscuro);
       font-weight: 700;
       font-size: 0.9rem;
@@ -134,6 +138,13 @@
     .titulo { font-size: 1rem; font-weight: 700; margin: 4px 0; }
     .detalle { font-size: 0.84rem; color: #4b554c; margin-bottom: 10px; }
 
+    .grupo-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #4b554c;
+      margin-bottom: 4px;
+    }
+
     .variantes {
       display: flex;
       flex-wrap: wrap;
@@ -155,6 +166,17 @@
     .var-btn.active {
       background: var(--verde);
       color: var(--beige);
+    }
+
+    .stock-aviso {
+      background: var(--aviso-bg);
+      border: 1px solid var(--aviso-borde);
+      color: #6b4909;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
     }
 
     .precio { font-size: 1.05rem; font-weight: 800; color: var(--verde-oscuro); }
@@ -180,14 +202,14 @@
     <div class="header-inner">
       <div class="brand">
         <h1>CEBANDO</h1>
-        <p>@somoscebando · Catálogo rápido</p>
+        <p>@somoscebando · Catálogo completo</p>
       </div>
     </div>
   </header>
 
   <section class="controls">
     <div class="filtros" id="filtros"></div>
-    <input class="buscador" id="buscador" type="search" placeholder="Buscar yerba, mate, termo..." />
+    <input class="buscador" id="buscador" type="search" placeholder="Buscar yerba, mate, termo, bombillón..." />
   </section>
 
   <main id="catalogo"></main>
@@ -196,168 +218,1149 @@
     const WHATSAPP = "5491164888197";
 
     const PRODUCTOS = [
-      // Yerbas (solo Baldo incluye 5 kg; el resto 500 g y 1 kg)
       {
-        id: "canarias",
-        nombre: "Canarias",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
+            "id": "rei-verde-tradicional",
+            "nombre": "Rei Verde Tradicional",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 6900
+                  }
+            ]
       },
       {
-        id: "baldo",
-        nombre: "Baldo",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 },
-          { label: "5 kg", precio: 0 }
-        ]
+            "id": "rei-verde-premium",
+            "nombre": "Rei Verde Premium",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 7300
+                  }
+            ]
       },
       {
-        id: "rei-verde",
-        nombre: "Rei Verde",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
+            "id": "verdecita",
+            "nombre": "Verdecita",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 7500
+                  }
+            ]
       },
       {
-        id: "verdecita",
-        nombre: "Verdecita",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
+            "id": "pindare",
+            "nombre": "Pindaré",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 8000
+                  },
+                  {
+                        "label": "1 kg",
+                        "precio": 10300
+                  }
+            ]
       },
       {
-        id: "pindare",
-        nombre: "Pindaré",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
+            "id": "canarias",
+            "nombre": "Canarias",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 9000
+                  },
+                  {
+                        "label": "1 kg",
+                        "precio": 14000
+                  }
+            ]
       },
       {
-        id: "sara",
-        nombre: "Sara",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
+            "id": "barao",
+            "nombre": "Barão de Cotegipe",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 9200
+                  }
+            ]
       },
       {
-        id: "esmeralda",
-        nombre: "Esmeralda",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
+            "id": "canarias-te-verde",
+            "nombre": "Canarias Té Verde y Jengibre",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 9800
+                  },
+                  {
+                        "label": "1 kg",
+                        "precio": 14600
+                  }
+            ]
       },
       {
-        id: "barao",
-        nombre: "Barão de Cotegipe",
-        categoria: "Yerbas",
-        detalle: "Presentación seleccionable",
-        img: "",
-        variantes: [
-          { label: "500 g", precio: 0 },
-          { label: "1 kg", precio: 0 }
-        ]
-      },
-
-      // Mates (completar con todos los del archivo)
-      {
-        id: "mate-galleta",
-        nombre: "Mate Galleta",
-        categoria: "Mates",
-        detalle: "Línea Cebando",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "canarias-especial",
+            "nombre": "Canarias Edición Especial",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "500 g",
+                        "precio": 9800
+                  }
+            ]
       },
       {
-        id: "mate-algarrobo",
-        nombre: "Mate Algarrobo / Madera",
-        categoria: "Mates",
-        detalle: "Torneado",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "sara-extra-suave",
+            "nombre": "Sara Extra Suave",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "1 kg",
+                        "precio": 14000
+                  }
+            ]
       },
       {
-        id: "mate-criollo",
-        nombre: "Mate Criollo / Base",
-        categoria: "Mates",
-        detalle: "Clásico",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "sara",
+            "nombre": "Sara",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "1 kg",
+                        "precio": 14000
+                  }
+            ]
       },
       {
-        id: "mate-calabaza",
-        nombre: "Mate Calabaza",
-        categoria: "Mates",
-        detalle: "Curado / Selección",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
-      },
-
-      // Termos, materas y bombillas
-      {
-        id: "termo",
-        nombre: "Termo",
-        categoria: "Termos y Materas",
-        detalle: "Acero / térmico",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "esmeralda",
+            "nombre": "Esmeralda",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "1 kg",
+                        "precio": 14500
+                  }
+            ]
       },
       {
-        id: "matera",
-        nombre: "Matera",
-        categoria: "Termos y Materas",
-        detalle: "Transporte",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "canarias-serena",
+            "nombre": "Canarias Serena",
+            "categoria": "Yerbas",
+            "detalle": "Yerba mate",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "1 kg",
+                        "precio": 14600
+                  }
+            ]
       },
       {
-        id: "bombilla-plana",
-        nombre: "Bombilla plana clásica",
-        categoria: "Bombillas",
-        detalle: "Acero / alpaca",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "baldo",
+            "nombre": "Baldo",
+            "categoria": "Yerbas",
+            "detalle": "Yerba uruguaya / selección",
+            "tags": "yerba mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "1 kg",
+                        "precio": 14000
+                  },
+                  {
+                        "label": "5 kg",
+                        "precio": 63300
+                  }
+            ]
       },
       {
-        id: "bombillon",
-        nombre: "Bombillón",
-        categoria: "Bombillas",
-        detalle: "Caudal alto",
-        img: "",
-        variantes: [{ label: "Unidad", precio: 0 }]
+            "id": "p-17-camionero-de-madera-laqueada",
+            "nombre": "Camionero de madera laqueada",
+            "categoria": "Mates Algarrobo",
+            "detalle": "Mates Algarrobo",
+            "tags": "mate mates algarrobo",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 18000
+                  }
+            ]
+      },
+      {
+            "id": "p-18-torpedo-algarrobo-virola-de-acero",
+            "nombre": "Torpedo algarrobo virola de acero",
+            "categoria": "Mates Algarrobo",
+            "detalle": "Mates Algarrobo",
+            "tags": "mate mates algarrobo",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 18900
+                  }
+            ]
+      },
+      {
+            "id": "p-19-imperial-madera-laqueada-virola-acero",
+            "nombre": "Imperial madera laqueada virola acero",
+            "categoria": "Mates Algarrobo",
+            "detalle": "Mates Algarrobo",
+            "tags": "mate mates algarrobo",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 22500
+                  }
+            ]
+      },
+      {
+            "id": "p-20-imperial-de-algarrobo-virola-combinada",
+            "nombre": "Imperial de algarrobo virola combinada",
+            "categoria": "Mates Algarrobo",
+            "detalle": "Mates Algarrobo",
+            "tags": "mate mates algarrobo",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 23000
+                  }
+            ]
+      },
+      {
+            "id": "p-21-imperial-de-algarrobo-virola-de-acero",
+            "nombre": "Imperial de algarrobo virola de acero",
+            "categoria": "Mates Algarrobo",
+            "detalle": "Mates Algarrobo",
+            "tags": "mate mates algarrobo",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 23000
+                  }
+            ]
+      },
+      {
+            "id": "p-22-imperial-de-algarrobo-argentina",
+            "nombre": "Imperial de algarrobo Argentina",
+            "categoria": "Mates Algarrobo",
+            "detalle": "Mates Algarrobo",
+            "tags": "mate mates algarrobo",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 26500
+                  }
+            ]
+      },
+      {
+            "id": "p-23-criollo-con-virola-de-acero",
+            "nombre": "Criollo con virola de acero",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 21500
+                  }
+            ]
+      },
+      {
+            "id": "p-24-ranchero-coraz-n",
+            "nombre": "Ranchero Corazón",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 21500
+                  }
+            ]
+      },
+      {
+            "id": "p-25-mate-criollo",
+            "nombre": "Mate Criollo",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 21900
+                  }
+            ]
+      },
+      {
+            "id": "p-26-ranchero",
+            "nombre": "Ranchero",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 27900
+                  }
+            ]
+      },
+      {
+            "id": "p-27-torpedo-criollo-cuero-repujado",
+            "nombre": "Torpedo criollo cuero repujado",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 38900
+                  }
+            ]
+      },
+      {
+            "id": "p-28-imperial-criollo-cuero-repujado",
+            "nombre": "Imperial Criollo cuero repujado",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 39500
+                  }
+            ]
+      },
+      {
+            "id": "p-29-imperial-calabaza-base-alpaca",
+            "nombre": "Imperial calabaza Base alpaca",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 41500
+                  }
+            ]
+      },
+      {
+            "id": "p-30-imperial-con-base-repujado",
+            "nombre": "Imperial con base Repujado",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 47900
+                  }
+            ]
+      },
+      {
+            "id": "p-31-imperial-croco-con-bolitas",
+            "nombre": "Imperial croco con bolitas",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 49900
+                  }
+            ]
+      },
+      {
+            "id": "p-32-torpedo-premium-base-bolita",
+            "nombre": "Torpedo premium base bolita",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 53900
+                  }
+            ]
+      },
+      {
+            "id": "p-33-imperial-premium-base-bolita",
+            "nombre": "Imperial premium base bolita",
+            "categoria": "Mates Criollos",
+            "detalle": "Mates Criollos",
+            "tags": "mate mates criollos",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 54900
+                  }
+            ]
+      },
+      {
+            "id": "p-34-mate-yuyero",
+            "nombre": "Mate Yuyero",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 23000
+                  }
+            ]
+      },
+      {
+            "id": "p-35-camionero-de-calabaza",
+            "nombre": "Camionero de Calabaza",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 24900
+                  }
+            ]
+      },
+      {
+            "id": "p-36-mate-galleta",
+            "nombre": "Mate Galleta",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 24900
+                  }
+            ]
+      },
+      {
+            "id": "p-37-imperial-calabaza-virola-de-alpaca",
+            "nombre": "Imperial calabaza virola de alpaca",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 25000
+                  }
+            ]
+      },
+      {
+            "id": "p-38-imperial-delux-cl-sico",
+            "nombre": "Imperial Delux clásico",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 31500
+                  }
+            ]
+      },
+      {
+            "id": "p-39-torpedo-de-calabaza",
+            "nombre": "Torpedo de Calabaza",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 32900
+                  }
+            ]
+      },
+      {
+            "id": "p-40-imperial-delux-cuero-con-pelo",
+            "nombre": "Imperial delux cuero con pelo",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 35900
+                  }
+            ]
+      },
+      {
+            "id": "p-41-torpedo-croco",
+            "nombre": "Torpedo Croco",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 37900
+                  }
+            ]
+      },
+      {
+            "id": "p-42-imperial-croco-negro-o-borravino",
+            "nombre": "Imperial Croco (negro o borravino)",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 38900
+                  }
+            ]
+      },
+      {
+            "id": "p-43-torpedo-virola-cincelada-cuero-repujado",
+            "nombre": "Torpedo virola cincelada cuero repujado",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 39500
+                  }
+            ]
+      },
+      {
+            "id": "p-44-imperial-delux-premium-river",
+            "nombre": "Imperial delux Premium River",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 42900
+                  }
+            ]
+      },
+      {
+            "id": "p-45-imperial-delux-premium-boca",
+            "nombre": "Imperial Delux Premium BOCA",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 42900
+                  }
+            ]
+      },
+      {
+            "id": "p-46-imperial-avejentado-dije-sol-de-mayo",
+            "nombre": "Imperial Avejentado dije Sol de Mayo",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 43900
+                  }
+            ]
+      },
+      {
+            "id": "p-47-imperial-animal-print",
+            "nombre": "Imperial Animal Print",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 45900
+                  }
+            ]
+      },
+      {
+            "id": "p-48-torpedo-animal-print",
+            "nombre": "Torpedo animal print",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 47900
+                  }
+            ]
+      },
+      {
+            "id": "p-49-torpedo-croco-premium",
+            "nombre": "Torpedo Croco premium",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 49900
+                  }
+            ]
+      },
+      {
+            "id": "p-50-imperial-premium-repujado",
+            "nombre": "Imperial Premium Repujado",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 49900
+                  }
+            ]
+      },
+      {
+            "id": "p-51-torpedo-avejentado",
+            "nombre": "Torpedo Avejentado",
+            "categoria": "Mates Calabaza",
+            "detalle": "Mates Calabaza",
+            "tags": "mate mates calabaza",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 52900
+                  }
+            ]
+      },
+      {
+            "id": "p-52-termo-media-manija-gris",
+            "nombre": "Termo media manija gris",
+            "categoria": "Termos",
+            "detalle": "Termos",
+            "tags": "termo mate",
+            "consultarStock": true,
+            "colores": [
+                  "Gris",
+                  "Negro",
+                  "Consultar color"
+            ],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 26000
+                  }
+            ]
+      },
+      {
+            "id": "p-53-termo-media-manija-negro",
+            "nombre": "Termo media manija negro",
+            "categoria": "Termos",
+            "detalle": "Termos",
+            "tags": "termo mate",
+            "consultarStock": true,
+            "colores": [
+                  "Negro",
+                  "Gris",
+                  "Consultar color"
+            ],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 29000
+                  }
+            ]
+      },
+      {
+            "id": "p-54-termo-system-1l",
+            "nombre": "Termo System 1L",
+            "categoria": "Termos",
+            "detalle": "Termos",
+            "tags": "termo mate",
+            "consultarStock": true,
+            "colores": [
+                  "Negro",
+                  "Acero / Gris",
+                  "Verde",
+                  "Consultar color"
+            ],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 36900
+                  }
+            ]
+      },
+      {
+            "id": "p-55-termo-1-2l-manija-rebatible",
+            "nombre": "Termo 1.2L manija rebatible",
+            "categoria": "Termos",
+            "detalle": "Termos",
+            "tags": "termo mate",
+            "consultarStock": true,
+            "colores": [
+                  "Negro",
+                  "Acero / Gris",
+                  "Verde",
+                  "Consultar color"
+            ],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 36900
+                  }
+            ]
+      },
+      {
+            "id": "p-56-termo-hudson-1l",
+            "nombre": "Termo Hudson 1L",
+            "categoria": "Termos",
+            "detalle": "Termos",
+            "tags": "termo mate",
+            "consultarStock": true,
+            "colores": [
+                  "Negro",
+                  "Acero / Gris",
+                  "Verde",
+                  "Consultar color"
+            ],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 62900
+                  }
+            ]
+      },
+      {
+            "id": "p-57-matera-ecocuero",
+            "nombre": "Matera ecocuero",
+            "categoria": "Materas",
+            "detalle": "Materas",
+            "tags": "matera mates",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 14500
+                  }
+            ]
+      },
+      {
+            "id": "p-58-matera-para-auto",
+            "nombre": "Matera para auto",
+            "categoria": "Materas",
+            "detalle": "Materas",
+            "tags": "matera mates",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 22900
+                  }
+            ]
+      },
+      {
+            "id": "p-59-matera-uruguaya",
+            "nombre": "Matera Uruguaya",
+            "categoria": "Materas",
+            "detalle": "Materas",
+            "tags": "matera mates",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 25900
+                  }
+            ]
+      },
+      {
+            "id": "p-60-matera-uruguaya-vaquita",
+            "nombre": "Matera Uruguaya Vaquita",
+            "categoria": "Materas",
+            "detalle": "Materas",
+            "tags": "matera mates",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 30900
+                  }
+            ]
+      },
+      {
+            "id": "p-61-matera-canasta-100-cuero",
+            "nombre": "Matera canasta 100% cuero",
+            "categoria": "Materas",
+            "detalle": "Materas",
+            "tags": "matera mates",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 44900
+                  }
+            ]
+      },
+      {
+            "id": "p-62-bombilla-plana-cl-sica",
+            "nombre": "Bombilla plana clásica",
+            "categoria": "Bombillas",
+            "detalle": "Bombillas",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 4500
+                  }
+            ]
+      },
+      {
+            "id": "p-63-bombilla-pico-de-loro-acero",
+            "nombre": "Bombilla pico de loro acero",
+            "categoria": "Bombillas",
+            "detalle": "Bombillas",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 7500
+                  }
+            ]
+      },
+      {
+            "id": "p-64-bombilla-pico-de-loro-pico-bronce",
+            "nombre": "Bombilla pico de loro (pico bronce)",
+            "categoria": "Bombillas",
+            "detalle": "Bombillas",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 8900
+                  }
+            ]
+      },
+      {
+            "id": "p-65-bombill-n-pico-de-loro-cincelado",
+            "nombre": "Bombillón pico de loro cincelado",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 23900
+                  }
+            ]
+      },
+      {
+            "id": "p-66-bombill-n-cincelado-con-aros",
+            "nombre": "Bombillón cincelado con aros",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 23900
+                  }
+            ]
+      },
+      {
+            "id": "p-67-bombill-n-recto-cincelado",
+            "nombre": "Bombillón recto cincelado",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 23900
+                  }
+            ]
+      },
+      {
+            "id": "p-68-bombill-n-alpaca-y-bronce-liso-semicurvo",
+            "nombre": "Bombillón alpaca y bronce liso (semicurvo)",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 26900
+                  }
+            ]
+      },
+      {
+            "id": "p-69-bombill-n-mini-alpaca-y-bronce",
+            "nombre": "Bombillón mini alpaca y bronce",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 31900
+                  }
+            ]
+      },
+      {
+            "id": "p-70-bombill-n-de-alpaca-pico-de-bronce-curvo",
+            "nombre": "Bombillón de alpaca pico de bronce curvo",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 31900
+                  }
+            ]
+      },
+      {
+            "id": "p-71-bombill-n-alpaca-y-bronce-4-aros",
+            "nombre": "Bombillón alpaca y bronce 4 aros",
+            "categoria": "Bombillones",
+            "detalle": "Bombillones",
+            "tags": "bombillon bombilla mate",
+            "consultarStock": false,
+            "colores": [],
+            "img": "",
+            "variantes": [
+                  {
+                        "label": "Unidad",
+                        "precio": 36900
+                  }
+            ]
       }
-    ];
+];
 
     const seleccionVariante = Object.fromEntries(PRODUCTOS.map(p => [p.id, 0]));
-    const categorias = ["Todos", "Yerbas", "Mates", "Termos y Materas", "Bombillas"];
+    const seleccionColor = Object.fromEntries(PRODUCTOS.map(p => [p.id, 0]));
+
+    const categorias = [
+      "Todos",
+      "Yerbas",
+      "Mates Algarrobo",
+      "Mates Criollos",
+      "Mates Calabaza",
+      "Termos",
+      "Materas",
+      "Bombillas",
+      "Bombillones"
+    ];
     let categoriaActiva = "Todos";
 
     const filtrosEl = document.getElementById("filtros");
@@ -393,15 +1396,24 @@
       const q = buscadorEl.value.trim().toLowerCase();
       const filtrados = PRODUCTOS.filter(p => {
         const matchCat = categoriaActiva === "Todos" || p.categoria === categoriaActiva;
-        const matchTxt = !q || p.nombre.toLowerCase().includes(q) || p.detalle.toLowerCase().includes(q);
+        const matchTxt = !q
+          || p.nombre.toLowerCase().includes(q)
+          || p.categoria.toLowerCase().includes(q)
+          || (p.tags && p.tags.toLowerCase().includes(q));
         return matchCat && matchTxt;
       });
 
       catalogoEl.innerHTML = filtrados.map(p => {
         const idx = seleccionVariante[p.id] ?? 0;
         const varianteActual = p.variantes[idx] || p.variantes[0];
+        const colores = p.colores || [];
+        const colorIdx = seleccionColor[p.id] ?? 0;
+        const colorActual = colores[colorIdx] || "";
+
+        const textoColor = colorActual ? ` — Color: ${colorActual}` : "";
+        const textoStock = p.consultarStock ? " (consultar stock y disponibilidad al momento)" : "";
         const msg = encodeURIComponent(
-          `Hola Cebando! Quiero consultar por: ${p.nombre} (${varianteActual.label})`
+          `Hola Cebando! Quiero consultar stock y disponibilidad de: ${p.nombre} (${varianteActual.label})${textoColor}${textoStock}`
         );
         const href = `https://wa.me/${WHATSAPP}?text=${msg}`;
         const thumb = p.img
@@ -409,14 +1421,36 @@
           : `<span>${p.nombre}</span>`;
 
         const variantesHtml = p.variantes.length > 1
-          ? `<div class="variantes">
-              ${p.variantes.map((v, i) => `
-                <button type="button" class="var-btn ${i === idx ? "active" : ""}" data-id="${p.id}" data-idx="${i}">
-                  ${v.label}
-                </button>
-              `).join("")}
+          ? `<div>
+              <div class="grupo-label">Presentación</div>
+              <div class="variantes">
+                ${p.variantes.map((v, i) => `
+                  <button type="button" class="var-btn ${i === idx ? "active" : ""}" data-type="var" data-id="${p.id}" data-idx="${i}">
+                    ${v.label}
+                  </button>
+                `).join("")}
+              </div>
             </div>`
           : "";
+
+        const coloresHtml = colores.length > 0
+          ? `<div>
+              <div class="grupo-label">Color preferido (sujeto a stock)</div>
+              <div class="variantes">
+                ${colores.map((c, i) => `
+                  <button type="button" class="var-btn ${i === colorIdx ? "active" : ""}" data-type="col" data-id="${p.id}" data-idx="${i}">
+                    ${c}
+                  </button>
+                `).join("")}
+              </div>
+            </div>`
+          : "";
+
+        const stockAvisoHtml = p.consultarStock
+          ? `<div class="stock-aviso">Consultar stock directamente por WhatsApp (puede no haber disponibilidad en el color elegido).</div>`
+          : "";
+
+        const ctaTexto = p.consultarStock ? "Consultar stock por WhatsApp" : "Consultar por WhatsApp";
 
         return `
           <article class="card">
@@ -427,17 +1461,25 @@
                 <div class="titulo">${p.nombre}</div>
                 <div class="detalle">${p.detalle}</div>
                 ${variantesHtml}
+                ${coloresHtml}
+                ${stockAvisoHtml}
                 <div class="precio">${formatoARS(varianteActual.precio)}</div>
               </div>
             </div>
-            <a class="btn-wa" href="${href}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <a class="btn-wa" href="${href}" target="_blank" rel="noopener">${ctaTexto}</a>
           </article>
         `;
       }).join("");
 
       catalogoEl.querySelectorAll(".var-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          seleccionVariante[btn.dataset.id] = Number(btn.dataset.idx);
+          const id = btn.dataset.id;
+          const i = Number(btn.dataset.idx);
+          if (btn.dataset.type === "col") {
+            seleccionColor[id] = i;
+          } else {
+            seleccionVariante[id] = i;
+          }
           renderCatalogo();
         });
       });
