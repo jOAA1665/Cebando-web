@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cebando — Catálogo</title>
+  <style>
+    :root {
+      --verde: #3D5A40;
+      --verde-oscuro: #2b412d;
+      --beige: #F0DCBC;
+      --beige-claro: #faf2e4;
+      --texto: #1e2920;
+      --borde: rgba(61, 90, 64, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--beige-claro);
+      color: var(--texto);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--verde);
+      color: var(--beige);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
+
+    .controls {
+      max-width: 1100px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filtro-btn {
+      border: 1px solid var(--verde);
+      background: transparent;
+      color: var(--verde);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+    }
+
+    .filtro-btn.active,
+    .filtro-btn:hover {
+      background: var(--verde);
+      color: var(--beige);
+    }
+
+    .buscador {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      min-width: 220px;
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .thumb {
+      background: var(--beige);
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-body { padding: 14px; }
+    .cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--verde);
+      font-weight: 700;
+    }
+    .titulo { font-size: 1rem; font-weight: 700; margin: 4px 0; }
+    .detalle { font-size: 0.84rem; color: #4b554c; margin-bottom: 10px; }
+    .precio { font-size: 1.05rem; font-weight: 800; color: var(--verde-oscuro); }
+
+    .btn-wa {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--verde);
+      color: var(--beige);
+      padding: 10px 12px;
+      margin: 0 14px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn-wa:hover { background: var(--verde-oscuro); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>CEBANDO</h1>
+        <p>@somoscebando · Catálogo rápido</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="filtros" id="filtros"></div>
+    <input class="buscador" id="buscador" type="search" placeholder="Buscar yerba, mate, termo..." />
+  </section>
+
+  <main id="catalogo"></main>
+
+  <script>
+    const WHATSAPP = "5491164888197"; // Ajustá si necesitás el prefijo 9 de móvil en Argentina
+
+    const PRODUCTOS = [
+      // Yerbas
+      { nombre: "Canarias", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Baldo", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Rei Verde", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Verdecita", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Pindaré", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Sara", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Esmeralda", categoria: "Yerbas", detalle: "500 g / 1 kg", precio: 0, img: "" },
+      { nombre: "Barão de Cotegipe", categoria: "Yerbas", detalle: "500 g / 1 kg / 5 kg", precio: 0, img: "" },
+
+      // Mates
+      { nombre: "Mate Galleta", categoria: "Mates", detalle: "Línea Cebando", precio: 0, img: "" },
+      { nombre: "Mate Algarrobo / Madera", categoria: "Mates", detalle: "Torneado", precio: 0, img: "" },
+      { nombre: "Mate Criollo / Base", categoria: "Mates", detalle: "Clásico", precio: 0, img: "" },
+      { nombre: "Mate Calabaza", categoria: "Mates", detalle: "Curado / Selección", precio: 0, img: "" },
+
+      // Termos, materas y bombillas
+      { nombre: "Termo", categoria: "Termos y Materas", detalle: "Acero / térmico", precio: 0, img: "" },
+      { nombre: "Matera", categoria: "Termos y Materas", detalle: "Transporte", precio: 0, img: "" },
+      { nombre: "Bombilla plana clásica", categoria: "Bombillas", detalle: "Acero / alpaca", precio: 0, img: "" },
+      { nombre: "Bombillón", categoria: "Bombillas", detalle: "Caudal alto", precio: 0, img: "" }
+    ];
+
+    const categorias = ["Todos", "Yerbas", "Mates", "Termos y Materas", "Bombillas"];
+    let categoriaActiva = "Todos";
+
+    const filtrosEl = document.getElementById("filtros");
+    const buscadorEl = document.getElementById("buscador");
+    const catalogoEl = document.getElementById("catalogo");
+
+    function renderFiltros() {
+      filtrosEl.innerHTML = categorias.map(cat => `
+        <button class="filtro-btn ${cat === categoriaActiva ? "active" : ""}" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join("");
+
+      filtrosEl.querySelectorAll(".filtro-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          categoriaActiva = btn.dataset.cat;
+          renderFiltros();
+          renderCatalogo();
+        });
+      });
+    }
+
+    function formatoARS(valor) {
+      if (!valor || valor <= 0) return "Consultar precio";
+      return new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        maximumFractionDigits: 0
+      }).format(valor);
+    }
+
+    function renderCatalogo() {
+      const q = buscadorEl.value.trim().toLowerCase();
+      const filtrados = PRODUCTOS.filter(p => {
+        const matchCat = categoriaActiva === "Todos" || p.categoria === categoriaActiva;
+        const matchTxt = !q || p.nombre.toLowerCase().includes(q) || p.detalle.toLowerCase().includes(q);
+        return matchCat && matchTxt;
+      });
+
+      catalogoEl.innerHTML = filtrados.map(p => {
+        const msg = encodeURIComponent(`Hola Cebando! Quiero consultar por: ${p.nombre} (${p.detalle})`);
+        const href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+        const thumb = p.img
+          ? `<img src="${p.img}" alt="${p.nombre}" />`
+          : `<span>${p.nombre}</span>`;
+
+        return `
+          <article class="card">
+            <div>
+              <div class="thumb">${thumb}</div>
+              <div class="card-body">
+                <div class="cat">${p.categoria}</div>
+                <div class="titulo">${p.nombre}</div>
+                <div class="detalle">${p.detalle}</div>
+                <div class="precio">${formatoARS(p.precio)}</div>
+              </div>
+            </div>
+            <a class="btn-wa" href="${href}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    buscadorEl.addEventListener("input", renderCatalogo);
+    renderFiltros();
+    renderCatalogo();
+  </script>
+</body>
+</html>
